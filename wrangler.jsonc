@@ -31,6 +31,8 @@
 
   // Módulos horizontales (Inicio, Marca, IA, Finanzas, Marketing, Nómina, Mensajes): Worker central «Diwilo Modulos» por RPC (modulos.app.json → "centrales").
   "services": [{ "binding": "MODULOS", "service": "diwilo-modulos", "entrypoint": "Modulos" }],
+  // Clave de esta app en Diwilo: «Continuar con Google» y «Asociar Google» van a diwilo.com/ingreso/google?app=pedidos
+  "vars": { "DIWILO_APP": "pedidos" },
 
   // Logs en el dashboard (Workers → cdpedidos → Logs / Observability).
   "observability": { "enabled": true },

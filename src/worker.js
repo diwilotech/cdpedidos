@@ -27,6 +27,7 @@
 
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { platformCall, isPlatformCall } from "./platform-rpc.js";
+import { manejarIngreso } from "./ingreso.js";
 import { shellFetch } from "./shell/index.js";
 import { purgeArchived, purgeDate, issueSsoTicket, takeSsoTicket } from "./platform-tools.js";
 
@@ -405,6 +406,10 @@ async function manejarPlataforma(path, request, env, url) {
 /* ---------- API ---------- */
 async function manejarApi(path, request, env, url) {
   const m = request.method;
+
+  /* ---- ingreso con Google vía Diwilo (src/ingreso.js) ---- */
+  const ing = await manejarIngreso(path, request, env, url, { crearSesion, setCookie, usuarioActual, isPlatformCall });
+  if (ing) return ing;
 
   /* ---- login ---- */
   if (path === "/api/login" && m === "POST") {
